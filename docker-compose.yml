@@ -1,0 +1,14 @@
+version: '3'
+
+services:
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - env/config.env
+    networks:
+      - test
+
+networks:
+  test:
