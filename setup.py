@@ -8,5 +8,7 @@ requires = [
 ]
 
 setup(
-    name="app", packages=find_packages(), install_requires=requires,
+    name="app",
+    packages=find_packages(),
+    install_requires=requires,
 )

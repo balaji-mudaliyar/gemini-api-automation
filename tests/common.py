@@ -32,7 +32,7 @@ def create_new_order_payload(symbol, amount, price, side, type, options):
     if price == "valid":
         price = get_price(symbol)
         if price is None:
-            raise ValueError('symbol not found in PriceFeeds Endpoint')
+            raise ValueError("symbol not found in PriceFeeds Endpoint")
     else:
         price = price
 
@@ -72,12 +72,12 @@ def create_request_header(gemini_api_key, b64, signature):
     else:
         gemini_api_key = "invalid_value"
     request_header = {
-        'Content-Type': "text/plain",
-        'Content-Length': "0",
-        'X-GEMINI-APIKEY': gemini_api_key,
-        'X-GEMINI-PAYLOAD': b64,
-        'X-GEMINI-SIGNATURE': signature,
-        'Cache-Control': "no-cache"
+        "Content-Type": "text/plain",
+        "Content-Length": "0",
+        "X-GEMINI-APIKEY": gemini_api_key,
+        "X-GEMINI-PAYLOAD": b64,
+        "X-GEMINI-SIGNATURE": signature,
+        "Cache-Control": "no-cache",
     }
     return request_header
 
@@ -106,16 +106,13 @@ def get_price(symbol):
     response = requests.get(url)
     price_feeds = response.json()
     for price_feed in price_feeds:
-        if price_feed['pair'] == symbol:
-            return price_feed['price']
+        if price_feed["pair"] == symbol:
+            return price_feed["price"]
 
 
 def cancel_order(order_id):
     endpoint = "/v1/order/cancel"
-    payload = {"request": endpoint,
-               "nonce": get_payload_nonce(),
-               "order_id": order_id
-               }
+    payload = {"request": endpoint, "nonce": get_payload_nonce(), "order_id": order_id}
     # Create Signature
     signature, b64 = create_signature(payload, "Valid")
     # Create Header
